@@ -25,7 +25,7 @@ A stack deploys all required modules sequentially, handling dependencies automat
 
 This repository is organized into several key directories:
 
-- `/modules/` - Contains the MAAS Terraform modules that define reusable infrastructure patterns (MAAS deployment and configuration). The Juju controller is bootstrapped by the Juju team's official [`terraform-juju-controller`](https://github.com/juju/terraform-juju-controller) module, which the stacks consume.
+- `/modules/` - Contains the Terraform modules that define reusable infrastructure patterns (MAAS deployment and configuration). The Juju controller is bootstrapped by the Juju team's official [`terraform-juju-controller`](https://github.com/juju/terraform-juju-controller) module, which the stacks consume.
 - `/units/` - Generic Terragrunt unit definitions that wrap the modules. The stacks use these to deploy the modules.
 - `/examples/stacks/` - Example stack configurations that you can use directly or customize.
 - `/examples/units/` - Concrete example unit implementations for deployment of individual modules.
@@ -37,8 +37,8 @@ For this tutorial, we'll use the example stacks which provide the fastest path t
 First, clone the repository and navigate to the stacks directory:
 
 ```bash
-git clone https://github.com/canonical/maas-terraform-modules.git
-cd maas-terraform-modules/examples/stacks
+git clone https://github.com/canonical/charmed-maas-terraform-deployment.git
+cd charmed-maas-terraform-deployment/examples/stacks
 ls -la
 ```
 

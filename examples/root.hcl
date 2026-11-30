@@ -15,6 +15,6 @@ remote_state {
 // Configure what repositories to search when you run 'terragrunt catalog' in this directory.
 catalog {
   urls = [
-    "git::https://github.com/canonical/maas-terraform-modules?ref=main",
+    "git::https://github.com/canonical/charmed-maas-terraform-deployment?ref=main",
   ]
 }

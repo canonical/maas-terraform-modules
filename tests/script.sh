@@ -67,10 +67,10 @@ for STACK_DIR in "${STACK_DIRS[@]}"; do
   # git repository defined in the units
   cd "$STACK_DIR"
   terragrunt stack run plan  \
-  --source-map "git::https://github.com/canonical/maas-terraform-modules.git=$ROOT_DIR"
+  --source-map "git::https://github.com/canonical/charmed-maas-terraform-deployment.git=$ROOT_DIR"
   
   terragrunt stack run apply \
-  --source-map "git::https://github.com/canonical/maas-terraform-modules.git=$ROOT_DIR" \
+  --source-map "git::https://github.com/canonical/charmed-maas-terraform-deployment.git=$ROOT_DIR" \
   --non-interactive
 
   # Retrieve outputs from the deployed stack
@@ -143,7 +143,7 @@ for STACK_DIR in "${STACK_DIRS[@]}"; do
   echo "Destroying MAAS stack: ${STACK_DIR}"
   cd $STACK_DIR
   terragrunt stack run destroy \
-  --source-map "git::https://github.com/canonical/maas-terraform-modules.git=$ROOT_DIR" \
+  --source-map "git::https://github.com/canonical/charmed-maas-terraform-deployment.git=$ROOT_DIR" \
   --non-interactive
   cd $ROOT_DIR
 done
@@ -181,7 +181,7 @@ echo "Deploying into existing model: $MODEL_UUID"
 # --- Deploy the stack into the existing model ---
 cd examples/stacks/existing-model
 terragrunt stack run apply \
---source-map "git::https://github.com/canonical/maas-terraform-modules.git=$ROOT_DIR" \
+--source-map "git::https://github.com/canonical/charmed-maas-terraform-deployment.git=$ROOT_DIR" \
 --non-interactive
 cd $ROOT_DIR
 
@@ -198,7 +198,7 @@ echo "existing-model MAAS deployment completed successfully (model reused, not c
 echo "Destroying MAAS stack: existing-model"
 cd examples/stacks/existing-model
 terragrunt stack run destroy \
---source-map "git::https://github.com/canonical/maas-terraform-modules.git=$ROOT_DIR" \
+--source-map "git::https://github.com/canonical/charmed-maas-terraform-deployment.git=$ROOT_DIR" \
 --non-interactive
 cd $ROOT_DIR
 
