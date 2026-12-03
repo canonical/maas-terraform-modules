@@ -1,6 +1,6 @@
-# Terraform driven Charmed MAAS deployment
+# Charmed MAAS Terraform Deployment
 
-[![Nightly Tests](https://github.com/canonical/maas-terraform-modules/actions/workflows/full-test.yml/badge.svg?branch=main)](https://github.com/canonical/maas-terraform-modules/actions/workflows/full-test.yml?query=branch%3Amain)
+[![Nightly Tests](https://github.com/canonical/charmed-maas-terraform-deployment/actions/workflows/full-test.yml/badge.svg?branch=main)](https://github.com/canonical/charmed-maas-terraform-deployment/actions/workflows/full-test.yml?query=branch%3Amain)
 
 This repository is a collection of Terraform modules, Terragrunt units and Terragrunt stacks that automate the deployment and configuration of high availability (HA) [Charmed](https://juju.is/docs) [MAAS](https://canonical.com/maas/docs). Using the provided Terragrunt stacks, you can go from a bare machine cloud to a deployed and configured MAAS cluster with just a few commands.
 
@@ -21,7 +21,7 @@ The deployment of these modules is driven by Terragrunt stacks.
 
 ## Contents
 
-- [Terraform driven Charmed MAAS deployment](#terraform-driven-charmed-maas-deployment)
+- [Charmed MAAS Terraform Deployment](#charmed-maas-terraform-deployment)
   - [Contents](#contents)
   - [Getting started](#getting-started)
     - [Fresh deployment](#fresh-deployment)
@@ -30,11 +30,11 @@ The deployment of these modules is driven by Terragrunt stacks.
   - [How to use this repository](#how-to-use-this-repository)
     - [Repository structure](#repository-structure)
   - [Architecture](#architecture)
-    - [MAAS Regions](#maas-regions)
-    - [PostgreSQL](#postgresql)
-    - [HAProxy and Keepalived](#haproxy-and-keepalived)
-    - [Juju Controller](#juju-controller)
-    - [Cloud](#cloud)
+      - [MAAS Regions](#maas-regions)
+      - [PostgreSQL](#postgresql)
+      - [HAProxy and Keepalived](#haproxy-and-keepalived)
+      - [Juju Controller](#juju-controller)
+      - [Cloud](#cloud)
   - [Appendix - Backup and Restore](#appendix---backup-and-restore)
 
 ## Getting started

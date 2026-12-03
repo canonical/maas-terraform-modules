@@ -1,29 +1,29 @@
-# How to migrate an existing MAAS deployment to maas-terraform-modules
+# How to migrate an existing MAAS deployment to Charmed MAAS using Terraform
 
 > [!IMPORTANT]
 > **Version gate (read first):** This migration path assumes your existing MAAS deployment is already on **MAAS 3.5 or 3.6**.
 > To complete this guide, you will upgrade to **MAAS 3.7** (the supported target in this document).
 > If your current deployment is **older than 3.5**, first upgrade it to **3.5** (or 3.6) before following this guide.
 
-This guide covers migrating an existing MAAS deployment to maas-terraform-modules while preserving data, configuration, and deployed machines.
+This guide covers migrating an existing MAAS deployment to Charmed MAAS using Terraform while preserving data, configuration, and deployed machines.
 
 ## Overview
 
 This guide applies to any existing MAAS deployment, regardless of how it was originally deployed:
 
-- **[maas-anvil](https://github.com/canonical/maas-anvil)** - Previously the recommended deployment method, now deprecated in favor of maas-terraform-modules
+- **[maas-anvil](https://github.com/canonical/maas-anvil)** - Previously the recommended deployment method, now deprecated in favor of the Terraform-based deployment tooling in this repository
 - **Manual deployments** - MAAS installed directly via snaps or packages
 - **Custom automation** - MAAS deployed with custom scripts or other IaC tools
 - **Legacy Terraform modules** - Older Terraform-based deployments
 
 It moves the deployment under Terragrunt management while keeping your MAAS data and deployed machines intact.
 
-This migration targets MAAS 3.7 and expects the source deployment to already be on MAAS 3.5 or 3.6. maas-terraform-modules does not support MAAS versions earlier than 3.7, and at the time this guide was written, 3.7 was the only supported MAAS version.
+This migration targets MAAS 3.7 and expects the source deployment to already be on MAAS 3.5 or 3.6. The Terraform modules in this repository do not support MAAS versions earlier than 3.7, and at the time this guide was written, 3.7 was the only supported MAAS version.
 
 The migration process involves:
 
 1. Backing up your existing MAAS data (database, images, preseeds, configuration)
-2. Deploying a new MAAS environment using maas-terraform-modules
+2. Deploying a new Charmed MAAS environment using Terraform
 3. Restoring your data to the new deployment
 4. Upgrading MAAS to the target version
 
@@ -128,7 +128,7 @@ These can be obtained by the output of `juju status`.
 Back up all critical MAAS data from your existing MAAS deployment.
 
 > [!IMPORTANT]
-> **Do NOT use** the backup procedures in [How to Backup](./how_to_backup.md) for this migration. That guide is only for MAAS deployments already managed by maas-terraform-modules. Instead, follow the manual backup steps below, which are designed specifically for migrating from any existing MAAS deployment (maas-anvil, manual installations, or other deployment methods).
+> **Do NOT use** the backup procedures in [How to Backup](./how_to_backup.md) for this migration. That guide is only for MAAS deployments already managed with this repository's Terraform modules. Instead, follow the manual backup steps below, which are designed specifically for migrating from any existing MAAS deployment (maas-anvil, manual installations, or other deployment methods).
 
 > [!NOTE]
 > **Installation types**: MAAS can be installed as a **snap** or from **deb packages**. The file paths differ between these installation types. Adjust the paths below based on your installation:
@@ -226,9 +226,9 @@ ls -lh ${BACKUP_DIR}/maasdb.dump
 ```
 
 > [!IMPORTANT]
-> **Do NOT use** the PostgreSQL restore procedures in [How to Restore](./how_to_restore.md) for this migration. That guide is only for MAAS deployments already managed by maas-terraform-modules. Instead, follow the manual restoration steps in Step 5 below.
+> **Do NOT use** the PostgreSQL restore procedures in [How to Restore](./how_to_restore.md) for this migration. That guide is only for MAAS deployments already managed with this repository's Terraform modules. Instead, follow the manual restoration steps in Step 5 below.
 
-### Step 4: Deploy new MAAS with maas-terraform-modules
+### Step 4: Deploy Charmed MAAS using Terraform
 
 #### Configure LXD for Juju bootstrap
 
@@ -241,8 +241,8 @@ First, ensure your LXD cloud is properly configured. Follow the [How to configur
 #### Clone the repository and prepare your stack
 
 ```bash
-git clone https://github.com/canonical/maas-terraform-modules.git
-cd maas-terraform-modules
+git clone https://github.com/canonical/charmed-maas-terraform-deployment.git
+cd charmed-maas-terraform-deployment
 ```
 
 #### Create your deployment stack configuration
@@ -309,7 +309,7 @@ For all available configuration options, refer to the [example multi-node stack]
 #### Deploy the stack
 
 > [!NOTE]
-> This deployment uses the maas-region charm 3.7 track, the earlier supported track by maas-terraform-modules. Don't worry if this is newer than your current MAAS deployment - the charm version and MAAS snap version are independent. In Step 6, you'll manually install the MAAS snap version that matches your backup for compatibility during restoration. In Step 7, you will refresh the snap channel to match the track of the maas-region charm, which is 3.7/stable.
+> This deployment uses the maas-region charm 3.7 track, the earliest track supported by the Terraform modules in this repository. Don't worry if this is newer than your current MAAS deployment - the charm version and MAAS snap version are independent. In Step 6, you'll manually install the MAAS snap version that matches your backup for compatibility during restoration. In Step 7, you will refresh the snap channel to match the track of the maas-region charm, which is 3.7/stable.
 
 > [!IMPORTANT]
 > Deploy initially with a **single PostgreSQL instance** (not HA). This follows a modified version of the [official Charmed PostgreSQL migration procedure](https://canonical-charmed-postgresql.readthedocs-hosted.com/16/how-to/data-migration/migrate-data-from-14-to-16), adapted for MAAS deployments. The official procedure requires deploying one unit for data restoration. After restoration is complete, you'll scale to 3 PostgreSQL units for high availability in Step 8.
@@ -530,7 +530,7 @@ END$$;
 ```
 
 > [!NOTE]
-> The SQL above handles MAAS-specific database schemas (`temporal`, `temporal_visibility`) not covered by the [official Charmed PostgreSQL migration guide](https://canonical-charmed-postgresql.readthedocs-hosted.com/16/how-to/data-migration/migrate-data-from-14-to-16). **Do NOT use** [How to Restore](./how_to_restore.md) for this migration - that guide is only for MAAS deployments already managed by maas-terraform-modules.
+> The SQL above handles MAAS-specific database schemas (`temporal`, `temporal_visibility`) not covered by the [official Charmed PostgreSQL migration guide](https://canonical-charmed-postgresql.readthedocs-hosted.com/16/how-to/data-migration/migrate-data-from-14-to-16). **Do NOT use** [How to Restore](./how_to_restore.md) for this migration - that guide is only for MAAS deployments already managed with this repository's Terraform modules.
 
 ### Step 6: Restore MAAS Data
 
@@ -560,7 +560,7 @@ REGION_1_SYSTEM_ID="mgxp4r"
 REGION_2_SYSTEM_ID="mkr4fg"
 REGION_3_SYSTEM_ID="a8w3f7"
 
-# Note: The new maas-terraform-modules deployment uses snap-based MAAS,
+# Note: The new deployment uses snap-based MAAS,
 # so the system ID location is /var/snap/maas/common/maas/maas_id
 # regardless of your source installation type
 
@@ -585,7 +585,7 @@ sudo vim /var/snap/maas/common/maas/maas_id
 # Examples: git repository, S3 bucket, local backup directory
 PRESEED_BACKUP_LOCATION="<your-preseed-backup-location>"
 
-# Note: The new maas-terraform-modules deployment uses snap-based MAAS,
+# Note: The new deployment uses snap-based MAAS,
 # so preseeds go to /var/snap/maas/current/preseeds/
 # regardless of your source installation type
 
@@ -836,13 +836,13 @@ For common issues, see the [troubleshooting guide](../troubleshooting.md).
 ### Common migration issues
 
 - **Database permissions errors**: Ensure you ran the role ownership fix SQL commands in Step 5
-- **Missing or out-of-sync images**: Verify image permissions are correct (`root:root`), re-run the image restore steps in Step 6, and if custom images still fail to initialize see the restore guide troubleshooting section in [How to restore charmed MAAS](./how_to_restore.md#troubleshooting). **Do NOT use** the restore guide in any other way though as it applies only to future restorations after migrating to maas-terraform-modules.
+- **Missing or out-of-sync images**: Verify image permissions are correct (`root:root`), re-run the image restore steps in Step 6, and if custom images still fail to initialize see the restore guide troubleshooting section in [How to restore charmed MAAS](./how_to_restore.md#troubleshooting). **Do NOT use** the restore guide in any other way though as it applies only to future restorations after migrating to Charmed MAAS using Terraform.
 - **MAAS regions not forming cluster**: Check that system IDs were correctly restored on all nodes
 - **PostgreSQL connection failures**: Verify the new PostgreSQL IP address and credentials
 
 ## Summary
 
-Congratulations! You've successfully migrated your existing MAAS deployment to maas-terraform-modules. Your MAAS deployment is now:
+Congratulations! You've successfully migrated your existing MAAS deployment to Charmed MAAS using Terraform. Your MAAS deployment is now:
 
 - Managed as infrastructure-as-code with Terragrunt
 - Using the latest deployment patterns and best practices

@@ -1,4 +1,4 @@
-name: Run MAAS Terraform modules Smoke Tests
+name: Run Charmed MAAS Terraform Deployment Smoke Tests
 
 on:
   workflow_dispatch:

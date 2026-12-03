@@ -5,7 +5,7 @@ This directory contains example [Terragrunt unit](https://docs.terragrunt.com/ge
 These example units were generated using
 
 ```bash
-terragrunt catalog "https://github.com/canonical/maas-terraform-modules.git?ref=main" --root-file-name root.hcl
+terragrunt catalog "https://github.com/canonical/charmed-maas-terraform-deployment.git?ref=main" --root-file-name root.hcl
 ```
 
 ## How to use

@@ -1,4 +1,4 @@
-name: Run MAAS Terraform modules Nightly Tests
+name: Run Charmed MAAS Terraform Deployment Nightly Tests
 
 on:
   schedule:

@@ -19,7 +19,7 @@ Create a directory structure that mirrors the one below. Populate `root.hcl`, yo
 Navigate to your empty directory `my-unit` and run the following:
 
 ```bash
-terragrunt catalog "https://github.com/canonical/maas-terraform-modules.git?ref=main" --root-file-name root.hcl
+terragrunt catalog "https://github.com/canonical/charmed-maas-terraform-deployment.git?ref=main" --root-file-name root.hcl
 ```
 
 Browse the interactive UI, select the module you need, and scaffold it. This generates a `terragrunt.hcl` pre-filled with variables.

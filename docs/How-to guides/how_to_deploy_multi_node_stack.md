@@ -13,8 +13,8 @@ This guide shows you how to deploy a production-ready, highly available MAAS clu
 First, clone the repository to get access to the example configurations:
 
 ```bash
-git clone https://github.com/canonical/maas-terraform-modules.git
-cd maas-terraform-modules
+git clone https://github.com/canonical/charmed-maas-terraform-deployment.git
+cd charmed-maas-terraform-deployment
 ```
 
 Alternatively, you can copy just the `examples` directory to your preferred location.
